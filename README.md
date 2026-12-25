@@ -20,3 +20,8 @@ O link gerado abre o portal mexível para qualquer pessoa.
 - Empresa simulada, plano de contas, obrigações do mês, glossário, progresso
 - Valores e empresas são simulados para treinamento; alíquotas/prazos reais
   devem ser conferidos na legislação e tabelas vigentes
+
+## ▶️ Demonstração
+
+**[Abrir a demonstração ao vivo](https://luckassouzahd.github.io/portal-treinamento-fiscal-vitrine/)** — dados fictícios, direto no navegador.
+
