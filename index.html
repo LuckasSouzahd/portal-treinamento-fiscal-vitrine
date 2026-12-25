@@ -355,7 +355,7 @@ else ok=sel.value===st.answer}
 if(st.kind==="number"){const raw=($("num").value||"").trim();
 const val=Number(raw.replace(/\./g,"").replace(",","."));
 if(!raw||isNaN(val))msg="Digita o valor calculado. Sem número, sem apuração.";
-else ok=Math.abs(val-st.expected)<=(st.unit==="%"?0.05:0.02)}
+else ok=Math.abs(val-st.expected)<=(st.unit==="%"?0.05:0.51)}
 if(st.kind==="journal"){const d=$("debit").value,c=$("credit").value;
 if(!d||!c)msg="Lançamento precisa de débito E crédito. Partidas dobradas, lembra?";
 else ok=d===st.debit&&c===st.credit}
