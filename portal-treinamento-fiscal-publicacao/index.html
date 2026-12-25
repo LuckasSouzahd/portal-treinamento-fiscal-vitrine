@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Treinamento Fiscal Contábil — Luckas Souza</title>
+<meta name="description" content="Portal de treinamento prático fiscal e contábil: trabalhos novos todo dia, passo a passo com gerente virtual, voz e chat.">
+<style>
+:root{--bg:#eef2f6;--surface:#fff;--surface2:#f4f8fb;--text:#14212e;--dim:#5a6b7a;--border:#d4dee7;--accent:#0b2a4a;--accent2:#0e7c5b;--amber:#b7791f;--red:#b3261e;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#0a141f;--surface:#12202f;--surface2:#16283a;--text:#e8f0f7;--dim:#9db2c4;--border:#24384d;--accent:#123a5f;--accent2:#2fbf94;--amber:#e0a63f;--red:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--accent);color:#fff;padding:14px 16px}header .wrap{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header b{font-size:18px}.mono{font-family:ui-monospace,Consolas,monospace}
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+nav .wrap{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px;font-weight:600;color:var(--dim);cursor:pointer;font-size:15px}
+nav button.on{border-color:var(--accent2);color:var(--text)}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px}
+@media(min-width:900px){main{grid-template-columns:1fr 340px}aside{position:sticky;top:64px;align-self:start}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card.step{border:2px solid var(--accent2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px}.lvl{font-weight:700;color:var(--accent2)}.prazo{margin-left:auto;font-weight:700;color:var(--amber)}
+h2{margin:4px 0 8px}h3{margin:6px 0}.dim{color:var(--dim);font-size:14px}
+.doc{background:var(--surface2);border-radius:8px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.6}
+.btn{background:var(--accent2);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:700;cursor:pointer;font-size:15px}
+.btn2{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:11px 16px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+label.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--border);border-radius:8px;padding:12px;margin:8px 0;cursor:pointer}
+label.opt.sel{border-color:var(--accent2);background:var(--surface2)}
+input[type=text],select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);font-size:16px;margin-top:6px}
+.fb{border-radius:8px;padding:12px;background:var(--surface2);font-weight:600}.ok{color:var(--accent2)}.err{color:var(--red)}
+.bar{height:8px;background:var(--border);border-radius:99px}.bar i{display:block;height:8px;background:var(--accent2);border-radius:99px}
+.mgr{display:flex;gap:12px;align-items:center}.mgr img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.speech{background:var(--surface2);border-radius:8px;padding:12px;font-size:14px;line-height:1.5}
+.chat{max-height:280px;overflow:auto;display:grid;gap:8px;margin:12px 0}
+.msg{border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5;background:var(--surface2);margin-right:32px}
+.msg.me{background:var(--accent);color:#fff;margin:0 0 0 32px}
+form.chatf{display:flex;gap:8px}form.chatf input{margin:0}
+ul.obl{list-style:none;padding:0;margin:0}ul.obl li{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+dl dt{font-weight:700;font-family:ui-monospace,monospace;margin-top:12px}dl dd{margin:2px 0;color:var(--dim);font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}.big{font-size:24px;font-weight:800}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Escritório Contábil · Treinamento</b><span id="comp"></span>
+<span class="mono" id="score" style="margin-left:auto"></span></div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main>
+<section id="view"></section>
+<aside><div class="card">
+<div class="mgr"><img src="foto-gerente.jpg" alt="Foto do gerente fiscal">
+<div><b>Gerente Fiscal</b><div class="dim">Do seu lado em toda operação: ensina, cobra prazo e confere.</div></div></div>
+<p class="speech" id="speech"></p>
+<div class="row" style="justify-content:flex-start">
+<button class="btn2" id="voiceBtn">🔇 Ligar voz do gerente</button>
+<button class="btn2" id="speakBtn">▶ Ouvir agora</button></div>
+<div class="chat" id="chat"></div>
+<form class="chatf" id="chatForm"><input type="text" id="chatInput" placeholder="Fala com o gerente…" aria-label="Mensagem para o gerente">
+<button class="btn" type="submit">Enviar</button></form>
+<div class="row" style="justify-content:flex-start;margin-top:8px">
+<button class="btn2" data-q="Explica esse passo de novo">Explica esse passo</button>
+<button class="btn2" data-q="Qual o prazo e o que acontece se atrasar?">Prazo?</button>
+<button class="btn2" data-q="O que eu confiro antes de entregar?">Conferência final</button></div>
+</div></aside>
+</main>
+<script>
+"use strict";
+const ACCOUNTS=["1.1.1 Caixa/Bancos","1.1.2 Clientes (contas a receber)","1.1.3 Estoque de mercadorias","1.1.4 Impostos a recuperar","2.1.1 Fornecedores","2.1.2 Impostos a recolher","2.1.3 Salários a pagar","3.1 Receita de vendas/serviços","4.1 CMV/Custo","4.2 Despesa com pessoal","4.3 Despesa administrativa"];
+const CLIENTS=["Comercial Santa Cruz Ltda","Loja de Variedades Zona Oeste ME","Prestadora de Serviços Campo Grande Ltda","Mercadinho Bangu Alimentos ME","Papelaria Realengo Ltda","Oficina Padre Miguel Serviços ME","Distribuidora Sepetiba Ltda","Padaria Cosmos Pães Ltda","Tech Campo Grande Informática ME"];
+const fmt=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const n0=v=>Math.round(v).toLocaleString("pt-BR");
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6d2b79f5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const money=(r,min,max,step=100)=>Math.round((min+r()*(max-min))/step)*step;
+const ch=(title,manager,teach,term,task,options,answer,hint,done)=>({kind:"choice",title,manager,teach,term,task,options,answer,hint,done});
+const nm=(title,manager,teach,term,task,expected,unit,hint,done)=>({kind:"number",title,manager,teach,term,task,expected,unit,hint,done});
+const jr=(title,manager,teach,term,task,debit,credit,amount,hint,done)=>({kind:"journal",title,manager,teach,term,task,debit,credit,amount,hint,done});
+
+const TEMPLATES=[
+(r,client,id)=>{const v=money(r,4000,28000,250),p=pick(r,[15,21,30,45]);return{id,module:"Contabilidade · Lançamentos",level:"Simples",deadline:"Hoje, 17h",
+title:"Lançar compra de mercadoria — "+fmt(v),client:client+" (Simples Nacional)",
+brief:"NF-e de compra para revenda, boleto para "+p+" dias. Classifica e lança comigo.",
+doc:["NF-e de compra · mercadorias para revenda: "+fmt(v),"Pagamento: boleto "+p+" dias","Simples Nacional: sem crédito de ICMS/PIS/COFINS na entrada"],
+steps:[ch("Classificar o fato","Trabalho novo na mesa. O que aconteceu de verdade nessa nota?",
+"Compra a prazo aumenta Estoque (ativo) e cria obrigação com Fornecedor (passivo). Caixa não se mexe até pagar.",
+"Fato contábil: acontecimento que altera o patrimônio e exige lançamento.","O que esse documento representa?",
+["Compra de mercadoria para revenda, a prazo","Venda à vista","Pagamento de fornecedor","Despesa paga no caixa"],
+"Compra de mercadoria para revenda, a prazo","Boleto para "+p+" dias = ainda não pagou.","Isso: comprou, deve, ainda não pagou."),
+jr("Lançar débito e crédito","Executa: destino a débito, origem a crédito.",
+"Estoque (ativo) aumenta a débito; Fornecedores (passivo) aumenta a crédito, pelo valor total.",
+"Partidas dobradas: todo débito tem crédito de igual valor.","Monte o lançamento de "+fmt(v)+".",
+"1.1.3 Estoque de mercadorias","2.1.1 Fornecedores",fmt(v),"Entrou mercadoria (débito), nasceu dívida (crédito).","D Estoque / C Fornecedores, "+fmt(v)+". Fechado."),
+ch("Conferir o balancete","Confere o efeito antes de arquivar.",
+"Estoque e Fornecedores sobem "+fmt(v)+"; caixa não muda. Competência: registra no fato, não no pagamento.",
+"Balancete: saldos de todas as contas; débitos = créditos.","O que muda no balancete?",
+["Estoque e Fornecedores sobem "+fmt(v)+"; caixa não muda","Caixa cai o valor da nota","Receita sobe o valor da nota","Nada até pagar"],
+"Estoque e Fornecedores sobem "+fmt(v)+"; caixa não muda","Competência manda.","Perfeito. Arquiva e pega o próximo.")]}},
+(r,client,id)=>{const v=money(r,8000,60000,500),a=pick(r,[18,20]),icms=v*a/100;return{id,module:"Fiscal · NF-e e ICMS",level:"Intermediário",deadline:"Hoje, 18h",
+title:"Conferir NF-e de venda e ICMS — "+fmt(v),client:client+" (Lucro Presumido)",
+brief:"Venda interna no RJ para contribuinte. CFOP, ICMS e lançamento, passo a passo.",
+doc:["Venda dentro do RJ: "+fmt(v),"Destinatário contribuinte do ICMS","Alíquota interna do caso: "+a+"%","Mercadoria de terceiros, tributada integralmente"],
+steps:[ch("Escolher o CFOP","CFOP errado trava o SPED. Venda interna, mercadoria de terceiro: qual é?",
+"5 = saída dentro do estado; 6 = interestadual. 5.102 = venda de mercadoria adquirida de terceiros (revenda).",
+"CFOP: código que classifica a operação para fins fiscais.","Qual CFOP dessa venda?",
+["5.102 — revenda dentro do estado","6.102 — venda interestadual","5.101 — produção própria","1.102 — compra"],
+"5.102 — revenda dentro do estado","Interna começa com 5; revenda termina em 102.","5.102, certinho."),
+nm("Calcular o ICMS destacado","Calcula na mão: base vezes alíquota.",
+"ICMS = base × alíquota = "+fmt(v)+" × "+a+"%. É o débito da apuração (débito − crédito). Alíquota real: conferir tabela vigente.",
+"Base de cálculo: valor sobre o qual a alíquota incide.","ICMS = "+n0(v)+" × "+a+"%. Quanto é? (em R$)",icms,"R$",
+n0(v)+" × "+(a/100).toFixed(2).replace(".",",")+".",fmt(icms)+" de ICMS destacado."),
+jr("Lançar a venda a prazo","Nota conferida. Agora a contabilidade.",
+"Clientes (ativo) a débito; Receita de vendas a crédito, pelo valor bruto.",
+"Receita bruta: total antes das deduções.","Lançamento da venda de "+fmt(v)+" a prazo:",
+"1.1.2 Clientes (contas a receber)","3.1 Receita de vendas/serviços",fmt(v),
+"Direito de receber a débito, receita a crédito.","Venda lançada. CMV é outra operação.")]}},
+(r,client,id)=>{const rec=money(r,20000,90000,1000),rbt=money(r,420000,840000,12000);
+const ef=((rbt*0.107)-22500)/rbt*100,das=rec*ef/100;return{id,module:"Fiscal · Simples Nacional",level:"Intermediário",deadline:"Dia 20, 18h",
+title:"Apurar DAS no PGDAS-D — receita "+fmt(rec),client:client+" (Simples, Anexo I)",
+brief:"Fechamento do mês no Simples: alíquota efetiva e DAS, sem apertar botão no escuro.",
+doc:["Receita bruta do mês: "+fmt(rec),"RBT12: "+fmt(rbt),"Anexo I, faixa do caso: nominal 10,70%, parcela a deduzir R$ 22.500,00"],
+steps:[ch("O que é o DAS","Antes do PGDAS: o que você está gerando?",
+"DAS é a guia única do Simples (IRPJ, CSLL, PIS, COFINS, CPP, ICMS/ISS conforme anexo), apurada no PGDAS-D. Vence em regra dia 20.",
+"PGDAS-D: onde se declara a receita e se gera o DAS.","O DAS reúne…",
+["Vários tributos numa guia única","Só o ICMS","Só a folha","A multa por atraso"],
+"Vários tributos numa guia única","Simples = um boleto, vários tributos.","Isso. Segregação errada muda o imposto."),
+nm("Alíquota efetiva","A fórmula que separa auxiliar de apertador de botão. Calcula.",
+"Efetiva = [(RBT12 × nominal) − PD] ÷ RBT12 = [("+n0(rbt)+" × 10,70%) − 22.500] ÷ "+n0(rbt)+".",
+"RBT12: receita acumulada em 12 meses; define a faixa.","Quanto é a alíquota efetiva? (em %)",
+Math.round(ef*100)/100,"%","Numerador primeiro, divide pelo RBT12, × 100.",ef.toFixed(2).replace(".",",")+"% de alíquota efetiva."),
+nm("DAS do mês","Fecha: receita do mês vezes a efetiva.",
+"DAS = "+fmt(rec)+" × "+ef.toFixed(2).replace(".",",")+"%. Transmite o PGDAS-D, gera a guia e agenda.",
+"Apuração: cálculo do tributo devido no período.","Quanto é o DAS? (em R$)",Math.round(das*100)/100,"R$",
+n0(rec)+" × "+(ef/100).toFixed(4).replace(".",",")+".","DAS de "+fmt(das)+". Guia gerada, cliente avisado.")]}},
+(r,client,id)=>{const s=money(r,2200,5200,100);return{id,module:"DP · Folha e eSocial",level:"Intermediário",deadline:"Dia 7, 18h",
+title:"Fechar folha — salário "+fmt(s),client,brief:"Folha do mês: INSS, FGTS e o evento do eSocial.",
+doc:["Salário bruto: "+fmt(s),"INSS empregado do caso: 9% (simplificação; na prática, tabela progressiva)","FGTS: 8% (custo do empregador)","Sem extras, faltas ou dependentes"],
+steps:[nm("INSS do empregado","Folha não admite erro. Calcula o desconto.",
+"INSS = "+fmt(s)+" × 9%. Desconto do funcionário, recolhido pela empresa via DARF da DCTFWeb.",
+"Verba salarial: provento soma, desconto subtrai.","Quanto é o INSS? (em R$)",s*0.09,"R$",n0(s)+" × 0,09.",
+fmt(s*0.09)+" de INSS. Líquido parcial: "+fmt(s*0.91)+"."),
+nm("FGTS do empregador","E o FGTS? Não desconta dele, custa pra empresa.",
+"FGTS = "+fmt(s)+" × 8%, via FGTS Digital, na conta vinculada do trabalhador.",
+"Encargo: custo do empregador além do salário.","Quanto é o FGTS? (em R$)",s*0.08,"R$",n0(s)+" × 0,08.",fmt(s*0.08)+" de FGTS."),
+ch("Evento do eSocial","Calculou. Qual evento leva a remuneração?",
+"S-1200 = remuneração; S-1210 = pagamentos; S-1299 fecha os periódicos. Depois a DCTFWeb gera o DARF.",
+"eSocial: obrigações trabalhistas/previdenciárias por eventos.","A remuneração mensal vai no…",
+["S-1200 — remuneração","S-1000 — empregador","S-2200 — admissão","S-2299 — desligamento"],
+"S-1200 — remuneração","S-1200 é o holerite eletrônico.","Fluxo completo: S-1200, S-1299, DCTFWeb.")]}},
+(r,client,id)=>{const tar=pick(r,[39,49,59,79,99]),taxa=pick(r,[60,85,100,120,150]),
+cont=money(r,9000,48000,100),ext=cont-tar-taxa;return{id,module:"Contabilidade · Tesouraria",level:"Simples",deadline:"Amanhã, 12h",
+title:"Conciliação bancária — diferença na mesa",client,
+brief:"Extrato não bate com a contabilidade. Acha a diferença e lança o que faltou.",
+doc:["Saldo contábil de Bancos: "+fmt(cont),"Saldo do extrato: "+fmt(ext),"Não lançado: tarifa "+fmt(tar)+" e taxa de boleto "+fmt(taxa)],
+steps:[nm("Achar a diferença","Detetive de centavo: qual a diferença?",
+"Conciliação compara contábil × extrato e explica cada diferença.",
+"Conciliação: confronto de registros para provar o saldo.",
+"Diferença = "+n0(cont)+" − "+n0(ext)+". Quanto é? (em R$)",tar+taxa,"R$","Subtrai direto.",
+fmt(tar+taxa)+" = tarifa + taxa. Achou o rastro."),
+jr("Lançar a tarifa","Lança a tarifa: despesa da empresa, saída do banco.",
+"Despesa administrativa a débito; Caixa/Bancos a crédito.",
+"Despesa: consumo de recurso que reduz o resultado.","Lançamento da tarifa de "+fmt(tar)+":",
+"4.3 Despesa administrativa","1.1.1 Caixa/Bancos",fmt(tar),"Despesa a débito, banco a crédito.",
+"Isso. Depois da taxa, contabilidade = extrato: "+fmt(ext)+"."),
+ch("Fechar a conciliação","Quando a conciliação está realmente fechada?",
+"Toda diferença lançada ou identificada como pendente legítimo. Sem explicação, nunca vai para conta genérica.",
+"Pendente: item identificado que ainda não apareceu num dos lados.","Fecha quando…",
+["Toda diferença lançada ou identificada como pendente legítimo","Saldos 'mais ou menos' iguais","Joga em 'outras despesas'","Apaga o lançamento"],
+"Toda diferença lançada ou identificada como pendente legítimo","Auditoria pergunta de cada centavo.",
+"Cada centavo explicado. Mentalidade de escritório.")]}},
+(r,client,id)=>{const nota=money(r,6000,30000,500),fed=nota*0.0615,iss=nota*0.05,liq=nota-fed-iss;
+return{id,module:"Fiscal · Retenções",level:"Avançado",deadline:"Hoje, 16h",
+title:"NF de serviço com retenções — "+fmt(nota),client:client+" (serviços)",
+brief:"Tomador reteve na fonte. Confere o líquido e trata a retenção certo.",
+doc:["NF de serviço: "+fmt(nota),"Retenções federais: IRRF 1,5% + PIS 0,65% + COFINS 3% + CSLL 1% = 6,15%","ISS retido: 5%","Cliente paga o líquido em 15 dias"],
+steps:[nm("Retenções federais","Soma as federais: imposto pago adiantado pelo cliente.",
+"Federais = "+fmt(nota)+" × 6,15%. Compensa depois na apuração, com o comprovante.",
+"Compensação: abater o retido do imposto devido.","Quanto foi retido de federais? (em R$)",fed,"R$",
+n0(nota)+" × 0,0615.",fmt(fed)+" retidos. Falta o ISS."),
+nm("Líquido a receber","O que entra no caixa do cliente?",
+"Líquido = nota − federais − ISS ("+fmt(iss)+"). A receita contábil continua "+fmt(nota)+" (bruta).",
+"Receita bruta × líquido: contabilidade registra o bruto.","Quanto é o líquido? (em R$)",liq,"R$",
+n0(nota)+" − "+n0(fed)+" − "+n0(iss)+".",fmt(liq)+" a receber."),
+ch("Tratar na apuração","Esse valor retido some ou volta?",
+"É antecipação: abate do PIS/COFINS/IRPJ/CSLL devidos. Sem controlar, paga imposto duas vezes.",
+"Comprovante de retenção: prova do desconto.","A retenção serve para…",
+["Abater do imposto devido (antecipação)","Desconto comercial","Multa da prefeitura","Custo perdido"],
+"Abater do imposto devido (antecipação)","Imposto pago antes, não desconto.","Exato. Guarda cada comprovante.")]}},
+(r,client,id)=>{const ei=money(r,15000,45000,1000),comp=money(r,40000,110000,1000),
+ef=money(r,10000,40000,1000),cmv=ei+comp-ef,vendas=Math.round(cmv*1.6/1000)*1000,
+marg=(vendas-cmv)/vendas*100;return{id,module:"Contabilidade · Estoque",level:"Intermediário",deadline:"Fim do mês, 18h",
+title:"Inventário e CMV do período",client,brief:"Contagem física feita. CMV pela fórmula clássica e baixa do estoque.",
+doc:["Estoque inicial: "+fmt(ei),"Compras do período: "+fmt(comp),"Estoque final contado: "+fmt(ef),"Vendas do período: "+fmt(vendas)],
+steps:[nm("Calcular o CMV","CMV = EI + Compras − EF. Executa.",
+"Custo do que saiu do estoque para gerar a receita. Inventário errado = lucro ficção.",
+"Inventário: contagem e avaliação do estoque.",
+"CMV = "+n0(ei)+" + "+n0(comp)+" − "+n0(ef)+". Quanto é? (em R$)",cmv,"R$","EI + compras − EF.",
+"CMV de "+fmt(cmv)+". Lucro bruto: "+fmt(vendas-cmv)+"."),
+jr("Baixa do estoque","Lança o CMV: custo reconhece, estoque baixa.",
+"Débito em CMV/Custo, crédito em Estoque. Casa custo com receita no período.",
+"Competência: receita e custo do mesmo período se encontram.","Lançamento do CMV de "+fmt(cmv)+":",
+"4.1 CMV/Custo","1.1.3 Estoque de mercadorias",fmt(cmv),"Custo a débito, estoque a crédito.",
+"Baixa lançada. Estoque final: "+fmt(ef)+", igual à contagem."),
+nm("Margem bruta","Fecha com análise: margem sobre a venda, em %.",
+"Margem = (Receita − CMV) ÷ Receita = "+fmt(vendas-cmv)+" ÷ "+fmt(vendas)+".",
+"Margem bruta: % da receita que sobra após o custo.","Quanto é a margem? (em %)",
+Math.round(marg*10)/10,"%","Lucro bruto ÷ vendas × 100.",marg.toFixed(1).replace(".",",")+"% de margem bruta.")]}},
+(r,client,id)=>{const tri=money(r,120000,480000,3000),base=tri*0.32,irpj=base*0.15,
+mensal=tri/3,pc=mensal*0.0365;return{id,module:"Fiscal · Lucro Presumido",level:"Avançado",deadline:"Dia 25, 18h",
+title:"Presumido serviços — trimestre "+fmt(tri),client:client+" (serviços)",
+brief:"Presunção de 32%, IRPJ trimestral e PIS/COFINS cumulativos, comigo.",
+doc:["Receita de serviços no trimestre: "+fmt(tri),"Presunção serviços: 32%","IRPJ 15% sobre a base (sem adicional no caso)","PIS 0,65% + COFINS 3% sobre a receita mensal"],
+steps:[nm("Base presumida","Presumido tributa a presunção, não o lucro real. Qual a base?",
+"Base = "+fmt(tri)+" × 32% (serviços). Sobre ela: IRPJ 15% e CSLL 9%.",
+"Presunção: % legal da receita tratado como lucro.","Quanto é a base? (em R$)",base,"R$",
+n0(tri)+" × 0,32.","Base de "+fmt(base)+"."),
+nm("IRPJ do trimestre","Aplica os 15% na base.",
+"IRPJ = "+fmt(base)+" × 15%, trimestral em DARF. CSLL à parte: "+fmt(base*0.09)+".",
+"DARF: guia dos tributos federais.","Quanto é o IRPJ? (em R$)",irpj,"R$",n0(base)+" × 0,15.",
+"IRPJ de "+fmt(irpj)+" no trimestre."),
+nm("PIS/COFINS do mês","Mensal: um terço do trimestre, 3,65% no total.",
+"Receita mensal = "+fmt(mensal)+". Cumulativo, sem crédito.",
+"Cumulativo: tributa a receita sem crédito das compras.","Quanto é PIS+COFINS do mês? (em R$)",
+Math.round(pc*100)/100,"R$",n0(mensal)+" × 0,0365.",fmt(pc)+" no mês. Apuração fechada.")]}}
+];
+
+function dailyOps(date,salt,count){
+  const key=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+  const r=rng(hash(key+"#"+salt)),start=Math.floor(r()*TEMPLATES.length),ops=[];
+  for(let i=0;i<(count||3);i++){const tpl=TEMPLATES[(start+i*3)%TEMPLATES.length];
+    ops.push(tpl(r,pick(r,CLIENTS),"diaria-"+key+"-"+salt+"-"+i))}
+  return ops;
+}
+const GLOSSARY=[["CFOP","Código Fiscal de Operações e Prestações: classifica a operação na NF-e e no SPED."],
+["DAS","Guia única dos tributos do Simples Nacional."],["PGDAS-D","Onde a empresa do Simples declara a receita e gera o DAS."],
+["DARF","Guia dos tributos federais."],["DCTFWeb","Consolida débitos previdenciários e IRRF (eSocial + EFD-Reinf) e gera o DARF."],
+["eSocial","Eventos trabalhistas/previdenciários (S-1200 remuneração, S-1299 fechamento)."],
+["EFD ICMS/IPI","SPED Fiscal: documentos e apuração de ICMS/IPI."],["EFD-Contribuições","Escrituração de PIS e COFINS."],
+["CMV","Custo da Mercadoria Vendida = EI + Compras − EF."],["DRE","Receita, custos, despesas e lucro/prejuízo do período."],
+["RBT12","Receita acumulada em 12 meses; define faixa e alíquota efetiva no Simples."],
+["Retenção na fonte","Imposto descontado pelo tomador; compensa na apuração."]];
+const OBLIGATIONS=[["DAS (Simples Nacional)","Dia 20","PGDAS-D transmitido + guia paga"],
+["DCTFWeb + DARF previdenciário","Dia 15","eSocial e Reinf fechados antes"],
+["FGTS Digital","Dia 20","Base: remuneração do eSocial"],
+["EFD ICMS/IPI (SPED Fiscal)","Conforme UF","Validar no PVA e guardar recibo"],
+["EFD-Contribuições","10º dia útil*","PIS/COFINS do período"],
+["PIS/COFINS cumulativos","Dia 25","Sobre receita bruta mensal"]];
+const TABS={mesa:["Mesa do dia","Todo dia chegam trabalhos novos, com clientes, valores e prazos diferentes. Acabou a pauta? Pede uma nova que eu distribuo mais três na hora."],
+operacoes:["Operações","A pauta completa de trabalhos do dia e das pautas extras, do simples ao complexo. Um passo por vez, comigo."],
+empresa:["Empresa simulada","A ficha da empresa-cliente e o plano de contas. No escritório real, você consulta isso antes de lançar qualquer coisa."],
+progresso:["Progresso","Operações concluídas, acertos e pontuação. É o que eu olho pra decidir se você já pega cliente mais complexo."],
+glossario:["Glossário","Termos técnicos sem enrolação: CFOP, DAS, DCTFWeb, CMV. Consulte sempre que travar."]};
+
+let store={};try{store=JSON.parse(localStorage.getItem("portalFiscal")||"{}")}catch(e){store={}}
+store.progress=store.progress||{};store.score=store.score||0;store.total=store.total||0;store.correct=store.correct||0;
+const save=()=>{try{localStorage.setItem("portalFiscal",JSON.stringify(store))}catch(e){}};
+let tab="mesa",active=null,stepIdx=0,tries=0,voiceOn=false,extra=[],salt=0;
+const today=dailyOps(new Date(),0,3);
+const allOps=()=>[...today,...extra];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=1.02;
+speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function setSpeech(t){$("speech").textContent="“"+t+"”";if(voiceOn)speak(t)}
+function header(){$("comp").textContent="Competência: "+new Date().toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+const done=allOps().filter(o=>store.progress[o.id]==="done").length;
+const acc=store.total?Math.round(store.correct/store.total*100):0;
+$("score").textContent=done+"/"+allOps().length+" operações · "+store.score+" pts · "+acc+"% acertos"}
+function opCard(op){const st=store.progress[op.id];
+return `<article class="card"><div class="meta"><span class="lvl">${esc(op.level)}</span>
+<span class="dim">${esc(op.module)}</span><span class="prazo">⏰ ${esc(op.deadline)}</span></div>
+<h3>${esc(op.title)}</h3><div class="dim">${esc(op.client)}</div><p>${esc(op.brief)}</p>
+<div class="row"><span class="dim">${st==="done"?"Concluída ✓":"Não iniciada"}</span>
+<button class="btn" data-open="${esc(op.id)}">${st==="done"?"Refazer operação":"Executar"}</button></div></article>`}
+function render(){
+header();
+$("tabs").innerHTML=Object.keys(TABS).map(t=>`<button data-tab="${t}" class="${tab===t?"on":""}">${TABS[t][0]}</button>`).join("");
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;active=null;render()});
+const v=$("view");
+if(active){renderStep();return}
+setSpeech(TABS[tab][1]);
+if(tab==="mesa"){
+v.innerHTML=`<h2>Pauta de hoje — ${new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</h2>
+<p class="dim">Trabalhos novos gerados para hoje: clientes, valores e prazos mudam todo dia — amanhã a pauta é outra.</p>`
++today.map(opCard).join("")
++(extra.length?`<h3>Pauta extra que você pediu</h3>`+extra.map(opCard).join(""):"")
++`<button class="btn" id="novaPauta" style="width:100%">Pedir nova pauta ao gerente (+3 trabalhos novos)</button>
+<div class="card" style="margin-top:12px"><h3>Obrigações do mês</h3><ul class="obl">`
++OBLIGATIONS.map(o=>`<li><b>${o[0]}</b> <span class="mono" style="color:var(--amber)">${o[1]}</span> <span class="dim">${o[2]}</span></li>`).join("")
++`</ul><p class="dim">*Prazos variam conforme regime, UF e calendário oficial — confira sempre a agenda tributária vigente.</p></div>`;
+$("novaPauta").onclick=()=>{salt++;extra=[...extra,...dailyOps(new Date(),salt,3)];
+setSpeech("Nova pauta distribuída: mais três trabalhos, valores e clientes diferentes. Bora executar.");render()};
+}
+if(tab==="operacoes"){v.innerHTML=`<h2>Pauta de operações</h2>
+<p class="dim">Trabalhos novos de hoje e das pautas extras. Um passo por vez, nada de texto despejado.</p>`
++allOps().map(opCard).join("")
++`<button class="btn" id="novaPauta2" style="width:100%">Pedir nova pauta ao gerente (+3 trabalhos novos)</button>`;
+$("novaPauta2").onclick=()=>{salt++;extra=[...extra,...dailyOps(new Date(),salt,3)];render()}}
+if(tab==="empresa"){v.innerHTML=`<h2>Empresa simulada do treinamento</h2>
+<div class="card"><p><b>Comercial Santa Cruz Ltda</b> — comércio varejista, Zona Oeste do Rio de Janeiro.</p>
+<p class="mono">CNPJ simulado: 00.000.000/0001-00 · CNAE 47.13-0-02</p>
+<p class="dim">Valores de treinamento. Alíquotas e prazos reais: conferir legislação e tabelas vigentes.</p></div>
+<div class="card"><h3>Plano de contas (resumo)</h3><div class="mono">${ACCOUNTS.join("<br>")}</div>
+<p class="dim">1 = ativo · 2 = passivo · 3 = receita · 4 = custo/despesa. Ativo e despesa aumentam a débito; passivo e receita, a crédito.</p></div>`}
+if(tab==="progresso"){const done=allOps().filter(o=>store.progress[o.id]==="done").length;
+const acc=store.total?Math.round(store.correct/store.total*100):0;
+v.innerHTML=`<h2>Seu progresso no escritório</h2><div class="grid3">
+<div class="card"><div class="big">${done}/${allOps().length}</div><div class="dim">operações concluídas</div></div>
+<div class="card"><div class="big">${store.score}</div><div class="dim">pontos</div></div>
+<div class="card"><div class="big">${acc}%</div><div class="dim">acertos (${store.correct}/${store.total})</div></div></div>`
++allOps().map(o=>`<div class="card"><div class="row"><b>${esc(o.title)}</b><span class="mono">${store.progress[o.id]==="done"?100:0}%</span></div>
+<div class="bar"><i style="width:${store.progress[o.id]==="done"?100:0}%"></i></div></div>`).join("")
++`<button class="btn2" id="reset" style="color:var(--red);border-color:var(--red)">Zerar progresso e recomeçar</button>`;
+$("reset").onclick=()=>{store={progress:{},score:0,total:0,correct:0};save();render()}}
+if(tab==="glossario"){v.innerHTML=`<h2>Glossário fiscal/contábil</h2><div class="card"><dl>`
++GLOSSARY.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join("")+`</dl></div>`}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
+active=allOps().find(o=>o.id===b.dataset.open);stepIdx=0;tries=0;tab="operacoes";render()});
+}
+function renderStep(){
+header();const op=active,st=op.steps[stepIdx];
+setSpeech(st.manager);
+let input="";
+if(st.kind==="choice")input=st.options.map(o=>`<label class="opt"><input type="radio" name="choice" value="${esc(o)}"> ${esc(o)}</label>`).join("");
+if(st.kind==="number")input=`<label><b>Valor calculado (${st.unit})</b>
+<input type="text" inputmode="decimal" id="num" placeholder="${st.unit==="%"?"Ex.: 6,95":"Ex.: 3.475,00"}"></label>`;
+if(st.kind==="journal")input=`<p class="mono">Valor do lançamento: <b>${esc(st.amount)}</b></p>
+<label><b>Conta a DÉBITO</b><select id="debit"><option value="">Selecione a conta…</option>
+${ACCOUNTS.map(a=>`<option>${a}</option>`).join("")}</select></label>
+<label><b>Conta a CRÉDITO</b><select id="credit"><option value="">Selecione a conta…</option>
+${ACCOUNTS.map(a=>`<option>${a}</option>`).join("")}</select></label>`;
+$("view").innerHTML=`<button class="btn2" id="back">← Voltar à pauta</button>
+<div class="card" style="margin-top:12px"><div class="meta"><span class="lvl">${esc(op.level)}</span>
+<span class="dim">${esc(op.module)}</span><span class="prazo">⏰ Prazo: ${esc(op.deadline)}</span></div>
+<h2>${esc(op.title)}</h2><div class="dim">Cliente: ${esc(op.client)}</div>
+<div class="doc" style="margin-top:10px">${op.doc.map(esc).join("<br>")}</div>
+<p class="dim" style="margin-bottom:4px"><b>PASSO ${stepIdx+1} DE ${op.steps.length}</b></p>
+<div class="bar"><i style="width:${stepIdx/op.steps.length*100}%"></i></div></div>
+<article class="card step"><h3>${esc(st.title)}</h3><p>${esc(st.teach)}</p>
+<p class="speech"><b>Termo técnico:</b> ${esc(st.term)}</p>
+<p><b>Sua execução: ${esc(st.task)}</b></p>${input}
+<div id="fb"></div>
+<div class="row" style="justify-content:flex-start;margin-top:14px" id="actions">
+<button class="btn" id="check">Executar e conferir</button>
+<button class="btn2" id="hint">Pedir dica</button></div></article>`;
+$("back").onclick=()=>{active=null;render()};
+document.querySelectorAll("label.opt").forEach(l=>l.onclick=()=>{
+document.querySelectorAll("label.opt").forEach(x=>x.classList.remove("sel"));l.classList.add("sel")});
+$("hint").onclick=()=>{$("fb").innerHTML=`<p class="fb"><b>Dica do gerente:</b> ${esc(st.hint)}</p>`};
+$("check").onclick=()=>{
+let ok=false,msg="";
+if(st.kind==="choice"){const sel=document.querySelector("input[name=choice]:checked");
+if(!sel){msg="Escolhe uma alternativa antes de executar — lançamento em branco não entra."}
+else ok=sel.value===st.answer}
+if(st.kind==="number"){const raw=($("num").value||"").trim();
+const val=Number(raw.replace(/\./g,"").replace(",","."));
+if(!raw||isNaN(val))msg="Digita o valor calculado. Sem número, sem apuração.";
+else ok=Math.abs(val-st.expected)<=(st.unit==="%"?0.05:0.02)}
+if(st.kind==="journal"){const d=$("debit").value,c=$("credit").value;
+if(!d||!c)msg="Lançamento precisa de débito E crédito. Partidas dobradas, lembra?";
+else ok=d===st.debit&&c===st.credit}
+if(msg){$("fb").innerHTML=`<p class="fb err">✕ ${esc(msg)}</p>`;return}
+store.total++;if(ok)store.correct++;save();
+if(ok){$("fb").innerHTML=`<p class="fb ok">✓ ${esc(st.done)}</p>`;setSpeech(st.done);
+$("actions").innerHTML=`<button class="btn" id="next">${stepIdx+1>=op.steps.length?"Concluir operação":"Próximo passo →"}</button>`;
+$("next").onclick=()=>{store.score+=tries===0?100:tries===1?60:30;save();
+if(stepIdx+1>=op.steps.length){store.progress[op.id]="done";save();
+setSpeech("Operação concluída: "+op.title+". Bom trabalho. Próxima da pauta.");active=null;tab="mesa";render()}
+else{stepIdx++;tries=0;render()}}}
+else{tries++;const t=tries>=2?"Ainda não. Dica direta: "+st.hint
+:"Não bateu. Relê a explicação, confere e executa de novo — erro aqui é treino, erro no cliente é prejuízo.";
+$("fb").innerHTML=`<p class="fb err">✕ ${esc(t)}</p>`;if(voiceOn)speak("Não bateu. Confere e executa de novo.")}};
+}
+function managerReply(q){
+const s=q.toLowerCase();const st=active?active.steps[stepIdx]:null;
+if(st&&(s.includes("explica")||s.includes("passo")||s.includes("dica")))
+return "Vamos por partes: "+st.teach+" Termo técnico: "+st.term+" Agora executa: "+st.task+" Se travar, a dica é: "+st.hint;
+if(s.includes("prazo")||s.includes("atras"))
+return active?("Prazo dessa operação: "+active.deadline+". Atraso em obrigação fiscal gera multa e juros, e cliente cobrando. Por isso a pauta do dia se executa hoje, uma de cada vez.")
+:"DAS vence em regra dia 20, DCTFWeb dia 15, FGTS dia 20 — sempre confira o calendário oficial do mês. Atraso gera multa e juros.";
+if(s.includes("confir")||s.includes("entreg"))
+return "Antes de entregar: confere documento × lançamento, débito = crédito, valor e prazo, e guarda o comprovante/recibo. Sistema calcula; quem responde pelo número é o escritório.";
+if(s.includes("cfop"))return "CFOP classifica a operação: 5 = saída dentro do estado, 6 = interestadual, 1/2 = entradas. Revenda interna é 5.102. Ele alimenta o SPED, então erro aqui vira problema lá.";
+if(s.includes("das")||s.includes("simples"))return "DAS é a guia única do Simples, apurada no PGDAS-D com a alíquota efetiva: [(RBT12 × nominal) − parcela a deduzir] ÷ RBT12, aplicada na receita do mês.";
+if(s.includes("débito")||s.includes("debito")||s.includes("crédito")||s.includes("credito"))
+return "Débito aumenta ativo e despesa; crédito aumenta passivo, PL e receita. Todo lançamento tem débito = crédito (partidas dobradas).";
+return "Boa pergunta. Pensa assim: identifica o fato, classifica a conta/regime, calcula com a fórmula do passo e confere antes de entregar. Me diz exatamente onde travou (qual campo, qual valor) que eu destrincho contigo."}
+function addChat(who,text){const d=document.createElement("div");
+d.className="msg"+(who==="me"?" me":"");d.innerHTML="<b>"+(who==="me"?"Você: ":"Gerente: ")+"</b>"+esc(text);
+$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight}
+$("chatForm").onsubmit=e=>{e.preventDefault();const q=$("chatInput").value.trim();if(!q)return;
+$("chatInput").value="";addChat("me",q);const r=managerReply(q);addChat("mgr",r);if(voiceOn)speak(r)};
+document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+addChat("me",b.dataset.q);const r=managerReply(b.dataset.q);addChat("mgr",r);if(voiceOn)speak(r)});
+$("voiceBtn").onclick=()=>{voiceOn=!voiceOn;
+$("voiceBtn").textContent=voiceOn?"🔊 Voz ligada":"🔇 Ligar voz do gerente";
+if(voiceOn)speak($("speech").textContent);else try{speechSynthesis.cancel()}catch(e){}};
+$("speakBtn").onclick=()=>speak($("speech").textContent);
+addChat("mgr","Pergunta qualquer coisa da operação: “o que é CFOP?”, “por que débito no estoque?”, “qual o prazo do DAS?”");
+render();
+</script>
+</body>
+</html>
